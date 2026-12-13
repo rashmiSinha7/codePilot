@@ -1,0 +1,11 @@
+node_modules/
+.vscode-test/
+dist/
+out/
+*.vsix
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.env
+*.py[cod]

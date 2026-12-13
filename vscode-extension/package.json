@@ -1,0 +1,62 @@
+{
+  "name": "codepilot-ai",
+  "displayName": "CodePilot AI",
+  "description": "An approval-first AI coding agent.",
+  "version": "0.1.0",
+  "publisher": "codepilot",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:codepilot.ask",
+    "onView:codepilot.chatView"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codepilot",
+          "title": "CodePilot",
+          "icon": "media/codepilot.svg"
+        }
+      ]
+    },
+    "views": {
+      "codepilot": [
+        {
+          "id": "codepilot.chatView",
+          "name": "CodePilot Chat",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "codepilot.ask",
+        "title": "CodePilot: Open Chat"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "codepilot.ask",
+        "key": "ctrl+shift+i",
+        "mac": "cmd+shift+i"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "test": "npm run compile && node --test tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.5"
+  }
+}
